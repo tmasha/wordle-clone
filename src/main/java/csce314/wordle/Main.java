@@ -1,51 +1,50 @@
 package csce314.wordle;
 
 import javafx.application.Application;
-import javafx.event.EventHandler;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
 public class Main extends Application {
+    // the size the layout was designed at; the window starts at this size
+    static final double WIDTH = 560;
+    static final double HEIGHT = 860;
+
     @Override
     public void start(Stage stage) throws IOException {
-
-        System.out.println("Creating fxmlLoader + root");
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("UI.fxml"));
-        Parent root = fxmlLoader.load();
-        System.out.println(fxmlLoader);
-
-        System.out.println("Creating scene.");
-        Scene scene = new Scene(root, 804, 904);
-
-        System.out.println("Creating controller.");
+        Parent root = fxmlLoader.load(); // this also runs Controller.initialize()
         Controller controller = fxmlLoader.getController();
-        System.out.println(controller);
 
-
-        System.out.println("Setting up stage title and scene.");
-        stage.setTitle("Wordle");
-        stage.setScene(scene);
+        Scene scene = new Scene(root, WIDTH, HEIGHT);
         controller.setScene(scene);
 
-        System.out.println("Showing the stage.");
+        // Scale the game to fit the window. It stays centered and keeps its proportions,
+        // so resizing or maximizing never leaves things off-center or cut off.
+        Region content = (Region) fxmlLoader.getNamespace().get("content");
+        DoubleBinding scale = Bindings.createDoubleBinding(
+                () -> Math.max(0.4, Math.min(scene.getWidth() / WIDTH, scene.getHeight() / HEIGHT)),
+                scene.widthProperty(), scene.heightProperty());
+        content.scaleXProperty().bind(scale);
+        content.scaleYProperty().bind(scale);
+        Region statsCard = (Region) fxmlLoader.getNamespace().get("statsCard");
+        statsCard.scaleXProperty().bind(scale);
+        statsCard.scaleYProperty().bind(scale);
+
+        stage.setTitle("Wordle");
+        stage.setScene(scene);
+        stage.setMinWidth(300);
+        stage.setMinHeight(460);
         stage.show();
-
-        System.out.println("Initializing controller.");
-        controller.initialize();
-
-        controller.initializeRound();
-        System.out.println("Time to play the game.");
-
     }
 
     public static void main(String[] args) {
-        System.out.println("Launching...");
-        launch();
-        System.out.println("Terminated.");
+        launch(args);
     }
 }
