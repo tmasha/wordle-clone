@@ -4,3 +4,7 @@ out/
 *.iml
 .vscode/
 .DS_Store
+
+# personal stats and saved game (created automatically on first run)
+Stats.txt
+PrevGame.txt

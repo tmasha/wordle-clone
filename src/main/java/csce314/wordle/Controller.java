@@ -100,6 +100,9 @@ public class Controller {
         }
         wordSet.addAll(wordList);
 
+        // make sure Stats.txt and PrevGame.txt exist (new-player values the first time)
+        storage.init();
+
         paneRow = 0;
         paneColumn = 0;
         guess = new Stack<>();

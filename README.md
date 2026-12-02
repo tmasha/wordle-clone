@@ -41,13 +41,15 @@ Stats are updated automatically at the end of every game, win or lose.
 
 ### Where your data lives
 
-Stats and saved games are kept in a `.wordle-clone` folder in your home directory:
+Your stats are kept in `Stats.txt` and your saved game in `PrevGame.txt`. Both are created with new-player values
+the first time the game starts.
 
-- Windows: `C:\Users\<you>\.wordle-clone\`
-- macOS: `/Users/<you>/.wordle-clone/`
-- Linux: `/home/<you>/.wordle-clone/`
+- **Running from source** (`./mvnw javafx:run` or an IDE): both files are in the project folder, next to `pom.xml`.
+  They're listed in `.gitignore`, so your personal stats never get committed.
+- **Downloaded app:** the app can't write inside itself, so the files go in a `.wordle-clone` folder in your home
+  directory (`C:\Users\<you>\.wordle-clone\` on Windows, `~/.wordle-clone/` on macOS and Linux).
 
-Delete that folder to reset your stats.
+Delete `Stats.txt` to reset your stats. A fresh one is created the next time you play.
 
 ## Run from source
 
@@ -100,7 +102,7 @@ src/main/java/csce314/wordle/
   Main.java        starts the app, sizes the window, and scales the game to fit it
   Launcher.java    entry point for the standalone jar
   Controller.java  game logic: input, scoring, save/load, stats screen
-  Storage.java     reads and writes stats and the saved game
+  Storage.java     reads and writes Stats.txt and PrevGame.txt
 src/main/resources/csce314/wordle/
   UI.fxml          layout (open with SceneBuilder)
   style.css        colors, fonts, and sizes
